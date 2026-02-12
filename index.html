@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Be My Valentine 💘</title>
+  <title>For Dahmer 💘</title>
   <style>
     :root{
-      --bg1:#ff9a9e;
-      --bg2:#fad0c4;
+      --bg1:#ffd1dc;
+      --bg2:#ffe9f1;
+      --bg3:#e6f7ff;
       --card:#ffffffcc;
       --text:#1f1f1f;
-      --yes:#22c55e;
+      --yes1:#22c55e;
       --yes2:#16a34a;
-      --no:#ef4444;
-      --shadow: 0 20px 60px rgba(0,0,0,.18);
+      --no1:#ff6b6b;
+      --no2:#ef4444;
+      --shadow: 0 22px 70px rgba(0,0,0,.18);
+      --stroke:#ffffff90;
     }
 
     *{ box-sizing:border-box; }
@@ -23,41 +26,79 @@
       display:flex;
       justify-content:center;
       align-items:center;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-family: ui-rounded, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
       color:var(--text);
-      background: radial-gradient(1200px 800px at 20% 10%, #fff6, transparent 60%),
-                  linear-gradient(135deg, var(--bg1), var(--bg2));
+      background:
+        radial-gradient(900px 600px at 15% 10%, #fff8, transparent 60%),
+        radial-gradient(900px 600px at 85% 90%, #fff8, transparent 60%),
+        linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
       overflow:hidden;
     }
 
+    /* soft floating blobs behind */
+    .blob{
+      position:absolute;
+      width:420px; height:420px;
+      border-radius:50%;
+      filter: blur(30px);
+      opacity:.35;
+      mix-blend-mode: screen;
+      animation: drift 10s ease-in-out infinite alternate;
+      pointer-events:none;
+    }
+    .b1{ background:#ff7eb3; left:-120px; top:-140px; animation-duration: 12s; }
+    .b2{ background:#65c7f7; right:-160px; bottom:-160px; animation-duration: 14s; }
+    .b3{ background:#ffd86f; right:120px; top:-160px; animation-duration: 16s; opacity:.25; }
+    @keyframes drift{
+      from{ transform: translate(0,0) scale(1); }
+      to  { transform: translate(40px,30px) scale(1.06); }
+    }
+
     .card{
-      width:min(520px, 92vw);
+      width:min(560px, 92vw);
       background:var(--card);
-      backdrop-filter: blur(10px);
-      border:1px solid #ffffff80;
-      border-radius:24px;
-      padding:28px 22px;
+      backdrop-filter: blur(12px);
+      border:1px solid var(--stroke);
+      border-radius:28px;
+      padding:28px 22px 22px;
       box-shadow:var(--shadow);
       text-align:center;
       position:relative;
+      overflow:hidden;
+    }
+
+    .badge{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:8px 12px;
+      border-radius:999px;
+      background:#ffffffa8;
+      border:1px solid var(--stroke);
+      font-weight:700;
+      font-size:13px;
+      margin-bottom:10px;
     }
 
     h1{
-      margin:6px 0 10px;
-      font-size: clamp(26px, 3.2vw, 36px);
+      margin:8px 0 8px;
+      font-size: clamp(26px, 3.4vw, 38px);
       letter-spacing:.2px;
+      text-shadow: 0 10px 22px rgba(0,0,0,.08);
     }
-    p{
-      margin:0 0 18px;
+
+    .sub{
+      margin:0 0 16px;
       opacity:.85;
       line-height:1.45;
+      font-size: 15px;
     }
 
     .stage{
-      height:220px;
-      margin-top:12px;
-      border-radius:18px;
-      background: #ffffff7a;
+      height:240px;
+      margin-top:10px;
+      border-radius:20px;
+      background: linear-gradient(180deg, #ffffff85, #ffffff65);
       border: 1px dashed #ffffffaa;
       position:relative;
       overflow:hidden;
@@ -71,44 +112,95 @@
       padding:14px 22px;
       border-radius:999px;
       font-size:16px;
-      font-weight:700;
+      font-weight:800;
       cursor:pointer;
-      transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
-      box-shadow: 0 10px 25px rgba(0,0,0,.15);
+      transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+      box-shadow: 0 12px 30px rgba(0,0,0,.15);
       user-select:none;
       -webkit-tap-highlight-color: transparent;
       position:absolute;
+      letter-spacing:.2px;
     }
-    .btn:active{ transform: scale(.98); }
+    .btn:hover{ transform: translateY(-1px) scale(1.02); filter: brightness(1.02); }
+    .btn:active{ transform: translateY(0px) scale(.98); }
 
     #yesBtn{
-      background: linear-gradient(180deg, var(--yes), var(--yes2));
+      background: linear-gradient(180deg, var(--yes1), var(--yes2));
       color:white;
       left:50%;
-      top:55%;
+      top:56%;
       transform: translate(-120%, -50%);
     }
+
     #noBtn{
-      background: linear-gradient(180deg, #ff6b6b, var(--no));
+      background: linear-gradient(180deg, var(--no1), var(--no2));
       color:white;
       left:50%;
-      top:55%;
+      top:56%;
       transform: translate(20%, -50%);
     }
 
     .result{
       margin-top:14px;
       font-size:18px;
-      font-weight:700;
-      min-height:26px;
+      font-weight:900;
+      min-height:28px;
     }
 
     .hint{
       margin-top:6px;
       font-size:13px;
-      opacity:.7;
+      opacity:.75;
     }
 
+    .controls{
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+
+    .chip{
+      border:1px solid var(--stroke);
+      background:#ffffffa8;
+      padding:10px 14px;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:800;
+      font-size:13px;
+      box-shadow: 0 10px 25px rgba(0,0,0,.10);
+      transition: transform .12s ease;
+      user-select:none;
+    }
+    .chip:hover{ transform: translateY(-1px); }
+    .chip:active{ transform: translateY(0); }
+
+    /* falling hearts */
+    .falling{
+      position:absolute;
+      left:0; top:0;
+      width:100%;
+      height:100%;
+      pointer-events:none;
+      overflow:hidden;
+    }
+    .fheart{
+      position:absolute;
+      top:-40px;
+      font-size:18px;
+      opacity:.9;
+      animation: fall linear forwards;
+      filter: drop-shadow(0 10px 14px rgba(0,0,0,.12));
+    }
+    @keyframes fall{
+      to{
+        transform: translate(var(--dx), 120vh) rotate(var(--rot));
+        opacity: 0.9;
+      }
+    }
+
+    /* burst hearts */
     .heart{
       position:absolute;
       font-size:18px;
@@ -116,34 +208,80 @@
       pointer-events:none;
       opacity:0;
       animation: pop 900ms ease forwards;
-      filter: drop-shadow(0 8px 12px rgba(0,0,0,.18));
+      filter: drop-shadow(0 10px 14px rgba(0,0,0,.14));
     }
     @keyframes pop{
       0%{ transform: translate(0,0) scale(.4); opacity:0; }
-      10%{ opacity:1; }
-      100%{ transform: translate(var(--dx), var(--dy)) scale(1.2); opacity:0; }
+      12%{ opacity:1; }
+      100%{ transform: translate(var(--dx), var(--dy)) scale(1.25); opacity:0; }
+    }
+
+    /* confetti */
+    .confetti{
+      position:absolute;
+      width:8px; height:12px;
+      opacity:.95;
+      border-radius:2px;
+      pointer-events:none;
+      animation: conf linear forwards;
+      filter: drop-shadow(0 8px 12px rgba(0,0,0,.10));
+    }
+    @keyframes conf{
+      to{
+        transform: translate(var(--dx), 120vh) rotate(var(--rot));
+        opacity: 1;
+      }
     }
 
     .footer{
-      margin-top:14px;
+      margin-top:12px;
       font-size:12px;
       opacity:.65;
     }
+
+    /* cute wiggle text */
+    .wiggle{
+      display:inline-block;
+      animation: wig 1.8s ease-in-out infinite;
+      transform-origin: 50% 60%;
+    }
+    @keyframes wig{
+      0%,100%{ transform: rotate(-2deg) translateY(0); }
+      50%{ transform: rotate(2deg) translateY(-2px); }
+    }
   </style>
 </head>
+
 <body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
   <div class="card">
+    <div class="badge">💌 For <span class="wiggle">Dahmer</span> • from your favorite human</div>
     <h1>Will you be my Valentine? 💘</h1>
-    <p>Quick question… and please choose wisely 😇</p>
+    <p class="sub">One tiny click… and I’ll owe you unlimited hugs (redeemable anytime) 🥺👉👈</p>
 
     <div class="stage" id="stage" aria-label="Valentine stage">
+      <div class="falling" id="falling"></div>
       <button class="btn" id="yesBtn">Yes 💖</button>
       <button class="btn" id="noBtn">No 🙃</button>
     </div>
 
     <div class="result" id="result"></div>
-    <div class="hint">Tip: try catching “No” with your cursor 😅</div>
-    <div class="footer">Made with ❤️ just for you.</div>
+    <div class="hint">Try to click “No”… if you can 😈</div>
+
+    <div class="controls">
+      <div class="chip" id="musicBtn">🔊 Tap to play music</div>
+      <div class="chip" id="moreHearts">💞 More hearts</div>
+    </div>
+
+    <div class="footer">Made with too much love and a little bit of chaos 💝</div>
+
+    <!-- Put your audio file in the same folder and name it: love.mp3 -->
+    <audio id="bgm" loop preload="auto">
+      <source src="love.mp3" type="audio/mpeg">
+    </audio>
   </div>
 
   <script>
@@ -151,16 +289,21 @@
     const noBtn = document.getElementById("noBtn");
     const yesBtn = document.getElementById("yesBtn");
     const result = document.getElementById("result");
+    const falling = document.getElementById("falling");
+    const bgm = document.getElementById("bgm");
+    const musicBtn = document.getElementById("musicBtn");
+    const moreHearts = document.getElementById("moreHearts");
 
-    // Keep buttons inside stage bounds
+    let musicOn = false;
+    let chaosOff = false;
+
     function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
 
-    // Place "No" somewhere random (but fully visible)
     function moveNoButton() {
       const stageRect = stage.getBoundingClientRect();
       const btnRect = noBtn.getBoundingClientRect();
-
       const padding = 12;
+
       const maxX = stageRect.width - btnRect.width - padding;
       const maxY = stageRect.height - btnRect.height - padding;
 
@@ -172,8 +315,9 @@
       noBtn.style.transform = "translate(0,0)";
     }
 
-    // Make it run away when cursor gets close
     function onMouseMove(e){
+      if (chaosOff) return;
+
       const stageRect = stage.getBoundingClientRect();
       const mx = e.clientX - stageRect.left;
       const my = e.clientY - stageRect.top;
@@ -186,15 +330,14 @@
       const dy = my - by;
       const dist = Math.hypot(dx, dy);
 
-      const danger = 90; // how close before it runs
+      const danger = 95;
       if(dist < danger){
-        // push it away from cursor, plus randomness
         const push = (danger - dist) / danger;
         const nx = -dx / (dist || 1);
         const ny = -dy / (dist || 1);
 
-        const jitter = 30;
-        const move = 140 * push;
+        const jitter = 34;
+        const move = 150 * push;
 
         const currentLeft = parseFloat(noBtn.style.left || "0");
         const currentTop  = parseFloat(noBtn.style.top  || "0");
@@ -202,7 +345,6 @@
         let newLeft = currentLeft + (nx * move) + (Math.random()*jitter - jitter/2);
         let newTop  = currentTop  + (ny * move) + (Math.random()*jitter - jitter/2);
 
-        // Clamp within stage
         const padding = 12;
         const maxLeft = stageRect.width - btnRect.width - padding;
         const maxTop  = stageRect.height - btnRect.height - padding;
@@ -216,49 +358,125 @@
       }
     }
 
-    // Cute hearts burst
     function heartsBurst(){
       const stageRect = stage.getBoundingClientRect();
-      for(let i=0;i<18;i++){
+      for(let i=0;i<22;i++){
         const h = document.createElement("div");
         h.className = "heart";
-        h.textContent = Math.random() > 0.25 ? "💖" : "💘";
+        h.textContent = Math.random() > 0.25 ? "💖" : (Math.random() > 0.5 ? "💘" : "✨");
         const x = stageRect.width/2 + (Math.random()*40 - 20);
         const y = stageRect.height/2 + (Math.random()*20 - 10);
         h.style.left = x + "px";
         h.style.top = y + "px";
-        h.style.setProperty("--dx", (Math.random()*320 - 160) + "px");
-        h.style.setProperty("--dy", (-Math.random()*220 - 60) + "px");
+        h.style.setProperty("--dx", (Math.random()*340 - 170) + "px");
+        h.style.setProperty("--dy", (-Math.random()*240 - 70) + "px");
         stage.appendChild(h);
         setTimeout(()=>h.remove(), 950);
       }
     }
 
-    // Init: make No slightly random so it feels alive
+    function confettiRain(){
+      const stageRect = stage.getBoundingClientRect();
+      const pieces = 70;
+      for(let i=0;i<pieces;i++){
+        const c = document.createElement("div");
+        c.className = "confetti";
+        // random color via hsl
+        const hue = Math.floor(Math.random()*360);
+        c.style.background = `hsl(${hue} 90% 60%)`;
+
+        const x = Math.random()*stageRect.width;
+        c.style.left = x + "px";
+        c.style.top = (-20 - Math.random()*60) + "px";
+
+        c.style.setProperty("--dx", (Math.random()*240 - 120) + "px");
+        c.style.setProperty("--rot", (Math.random()*720 - 360) + "deg");
+
+        const dur = 1400 + Math.random()*900;
+        c.style.animationDuration = dur + "ms";
+
+        stage.appendChild(c);
+        setTimeout(()=>c.remove(), dur+50);
+      }
+    }
+
+    function spawnFallingHearts(count=10){
+      const stageRect = stage.getBoundingClientRect();
+      for(let i=0;i<count;i++){
+        const fh = document.createElement("div");
+        fh.className = "fheart";
+        fh.textContent = Math.random() > 0.25 ? "💗" : (Math.random() > 0.5 ? "💞" : "💖");
+        fh.style.left = (Math.random()*stageRect.width) + "px";
+        fh.style.setProperty("--dx", (Math.random()*220 - 110) + "px");
+        fh.style.setProperty("--rot", (Math.random()*260 - 130) + "deg");
+
+        const size = 14 + Math.random()*14;
+        fh.style.fontSize = size + "px";
+
+        const dur = 2200 + Math.random()*1800;
+        fh.style.animationDuration = dur + "ms";
+        falling.appendChild(fh);
+        setTimeout(()=>fh.remove(), dur+50);
+      }
+    }
+
+    // Music controls (autoplay is blocked until user interaction)
+    async function toggleMusic(){
+      try{
+        if(!musicOn){
+          await bgm.play();
+          musicOn = true;
+          musicBtn.textContent = "🔇 Music: ON (tap to mute)";
+        }else{
+          bgm.pause();
+          musicOn = false;
+          musicBtn.textContent = "🔊 Tap to play music";
+        }
+      }catch(err){
+        // If autoplay blocked, prompt user interaction
+        musicBtn.textContent = "👉 Tap again to start music";
+      }
+    }
+
+    // Init positions in stage coords
     window.addEventListener("load", () => {
-      // Convert initial absolute positions into stage coords
-      // so it behaves nicely on all screens.
       const stageRect = stage.getBoundingClientRect();
       const noRect = noBtn.getBoundingClientRect();
       noBtn.style.left = (noRect.left - stageRect.left) + "px";
       noBtn.style.top  = (noRect.top  - stageRect.top ) + "px";
       noBtn.style.transform = "translate(0,0)";
+
+      // gentle falling hearts loop
+      setInterval(()=>spawnFallingHearts(6), 700);
+      spawnFallingHearts(12);
     });
 
     stage.addEventListener("mousemove", onMouseMove);
-
     noBtn.addEventListener("mouseenter", moveNoButton);
     noBtn.addEventListener("click", moveNoButton);
 
     yesBtn.addEventListener("click", () => {
-      result.textContent = "YAY! 💞 Best decision ever. Happy Valentine’s Day!";
+      result.textContent = "YAY Dahmer!! 💞 I’m officially the luckiest. Happy Valentine’s Day 🥰";
       heartsBurst();
-      // Disable the chaos
-      stage.removeEventListener("mousemove", onMouseMove);
+      confettiRain();
+
+      chaosOff = true;
       noBtn.disabled = true;
       noBtn.style.opacity = 0.55;
       noBtn.style.cursor = "not-allowed";
+      yesBtn.style.filter = "brightness(1.05)";
     });
+
+    musicBtn.addEventListener("click", toggleMusic);
+    moreHearts.addEventListener("click", () => {
+      heartsBurst();
+      spawnFallingHearts(20);
+    });
+
+    // Also start music if user clicks anywhere on the card (nice for mobile)
+    document.addEventListener("pointerdown", () => {
+      if(!musicOn) toggleMusic();
+    }, { once: true });
   </script>
 </body>
 </html>
